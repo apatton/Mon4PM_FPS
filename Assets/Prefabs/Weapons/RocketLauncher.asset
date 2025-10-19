@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d29143bf41563e4c9d2653c821bcf19, type: 3}
+  m_Name: RocketLauncher
+  m_EditorClassIdentifier: 
+  displayName: Rocket
+  isAutomatic: 0
+  fireRate: 1
+  damage: 40
+  maxAmmo: 5
+  reloadTime: 1.5
+  gunSprite: {fileID: 21300032, guid: 71a7f8669de848e45ba57bda95f3a58e, type: 3}
+  ammoType: {fileID: 11400000, guid: aa4d06a33a74edc419701b7b5fc47ee2, type: 2}
