@@ -25,10 +25,11 @@ public class ItemPickup : MonoBehaviour
         if (player != null)
         {
             // call the TryPickup function
-            player.TryPickup(item);
-
-            // destroy pickup
-            Destroy(this.gameObject);
+            if (player.TryPickup(item))
+            {
+                // destroy pickup
+                Destroy(this.gameObject);
+            }
         }
     }
 }

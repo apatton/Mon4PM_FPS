@@ -30,6 +30,8 @@ public class InventorySlot : MonoBehaviour
             {
                 itemImage.sprite = emptySprite;
             }
+
+            gun.gameObject.SetActive(active);
         }
     }
 

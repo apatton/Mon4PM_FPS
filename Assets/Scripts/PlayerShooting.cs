@@ -82,21 +82,26 @@ public class PlayerShooting : MonoBehaviour
         SetUI();
     }
 
-    public void TryPickup(Gun item)
+    // returns true if successful
+    public bool TryPickup(Gun item)
     {
         // if active slot is empty, put item into it 
-        EquipSlot(item, inventory[activeSlotIndex]);
+        if (EquipSlot(item, inventory[activeSlotIndex]))
+            return true;
 
         // otherwise, go through slots until first empty slot
         for (int i = 0; i < inventory.Length; i++)
         {
-            EquipSlot(item, inventory[i]);
+            if (EquipSlot(item, inventory[i]))
+                return true;
         }
 
         // if inventory full, do nothing
+        return false;
     }
 
-    void EquipSlot(Gun item, InventorySlot slot)
+    // returns true if successful
+    bool EquipSlot(Gun item, InventorySlot slot)
     {
         if (slot.Gun == null)
         {
@@ -108,7 +113,10 @@ public class PlayerShooting : MonoBehaviour
             // zero out item's position and rotation (rel to parent)
             item.transform.localPosition = Vector3.zero;
             item.transform.localRotation = Quaternion.identity;
+
+            return true;
         }
+        return false;
     }
 
     // active gun/ammo UI
