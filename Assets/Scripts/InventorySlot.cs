@@ -25,13 +25,13 @@ public class InventorySlot : MonoBehaviour
             if (gun != null)
             {
                 itemImage.sprite = gun.gunType.gunSprite;
+                gun.gameObject.SetActive(active);
             }
             else
             {
                 itemImage.sprite = emptySprite;
             }
 
-            gun.gameObject.SetActive(active);
         }
     }
 

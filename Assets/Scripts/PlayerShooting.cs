@@ -286,6 +286,9 @@ public class PlayerShooting : MonoBehaviour
 
     void OnNext(InputValue value)       // go to next inventory slot 
     {
+        if (isReloading == true)
+            return;
+
         int nextSlotIndex = activeSlotIndex + 1;
 
         // check for wrap around    5 < 0 1 2 3 4 5 > 0
@@ -298,6 +301,9 @@ public class PlayerShooting : MonoBehaviour
 
     void OnPrevious(InputValue value)   // go to previous inventory slot 
     {
+        if (isReloading == true)
+            return;
+
         int prevSlotIndex = activeSlotIndex - 1;
 
         // check for wrap around:    5 <-- 0 1 2 3 4 5 --> 0
