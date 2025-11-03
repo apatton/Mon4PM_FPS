@@ -22,14 +22,10 @@ public class ItemPickup : MonoBehaviour
     {
         // check other for a PlayerShooting component
         PlayerShooting player = other.GetComponentInParent<PlayerShooting>();
-        if (player != null)
+        if (player != null && player.TryPickup(item))
         {
-            // call the TryPickup function
-            if (player.TryPickup(item))
-            {
-                // destroy pickup
-                Destroy(this.gameObject);
-            }
+            // destroy pickup
+            Destroy(this.gameObject);
         }
     }
 }
