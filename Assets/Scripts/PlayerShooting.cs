@@ -21,6 +21,8 @@ public class PlayerShooting : MonoBehaviour
     public int activeSlotIndex = 0;
     public Transform inventoryPanel;
     public GameObject inventorySlotPrefab;
+    public GameObject emptyPickupPrefab;
+    public float pickupThrowSpeed = 3f;
 
     // ammo display
     public GameObject ammoPanel;
@@ -316,9 +318,28 @@ public class PlayerShooting : MonoBehaviour
 
     void OnDrop(InputValue value)       // drop active gun
     {
-        if (isReloading == true) // can't drop if reloading
+        if (isReloading == true || activeGun == null) // can't drop if reloading
             return;
+        print("OnDrop");
 
-        // TODO
+        // spawn emptyPickup at firingPoint
+        var pickup = Instantiate(emptyPickupPrefab, firingPoint.position, firingPoint.rotation);
+
+        // parent activeGun to emptyPickup
+        activeGun.transform.parent = pickup.transform;
+
+        // zero out gun's position and rotation (rel to parent)
+        activeGun.transform.localPosition = Vector3.zero;
+        activeGun.transform.localRotation = Quaternion.identity;
+
+        // push the pickup forward
+        pickup.GetComponent<Rigidbody>().linearVelocity = transform.forward * pickupThrowSpeed;
+
+        // activeSlot gun becomes null (empty)
+        inventory[activeSlotIndex].Gun = null;
+        activeGun = null;
+
+        // update ammo UI
+        SetUI();
     }
 }

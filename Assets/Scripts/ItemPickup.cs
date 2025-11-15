@@ -13,9 +13,16 @@ public class ItemPickup : MonoBehaviour
         }
     }
 
-    void Start()
+    private void Awake()
+    {
+        GetComponent<Collider>().enabled = false;
+        Invoke("TurnOn", 1f);
+    }
+
+    void TurnOn()
     {
         item = GetComponentInChildren<Gun>();
+        GetComponent<Collider>().enabled = true;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -24,7 +31,7 @@ public class ItemPickup : MonoBehaviour
         PlayerShooting player = other.GetComponentInParent<PlayerShooting>();
         if (player != null && player.TryPickup(item))
         {
-            // destroy pickup
+            // if success, destroy pickup
             Destroy(this.gameObject);
         }
     }
