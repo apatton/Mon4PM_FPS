@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -15,8 +16,10 @@ public class PlayerShooting : MonoBehaviour
     public LayerMask shootingLayerMask;
 
     // inventory
-    InventorySlot[] inventory;
-    Gun activeGun;
+    InventorySlot[] inventory;  // array: fixed size
+                                //List<InventorySlot> list; // list : dynamic size
+
+
     public int inventorySlots = 6;
     public int activeSlotIndex = 0;
     public Transform inventoryPanel;
@@ -24,72 +27,110 @@ public class PlayerShooting : MonoBehaviour
     public GameObject emptyPickupPrefab;
     public float pickupThrowSpeed = 3f;
 
-    // ammo display
+    // ammo
     public GameObject ammoPanel;
     public TMP_Text currentAmmoText, maxAmmoText, reserveAmmoText;
     public TMP_Text ammoName;
     public Image ammoImage;
-    public int reserveAmmo = 150;
+
+    public bool destroyExcessAmmo = false;
+
+    Dictionary<AmmoType, int> reserveAmmo;
+    // reserveAmmo = { LightAmmo:123, MediumAmmo:67, HeavyAmmo: 11 }
+
 
     // privates
     bool isReloading = false;
     float nextShootTime;
     bool isAttackHeld;
 
+    // properties
+    Gun activeGun { get { return inventory[activeSlotIndex].Gun; } }
+    AmmoType activeAmmoType { get { return activeGun.gunType.ammoType; } }
+
     void Start()
     {
-        // init inventory array
-        inventory = new InventorySlot[inventorySlots];
+        //                           key -> value
+        reserveAmmo = new Dictionary<AmmoType, int>();// reserveAmmo = { }
 
-        // load inventory icons
+        // init inventory UI slots
+        inventory = new InventorySlot[inventorySlots];
         for (int i = 0; i < inventorySlots; i++)
         {
             var go = Instantiate(inventorySlotPrefab, inventoryPanel);
             var slot = go.GetComponent<InventorySlot>();
 
-            // set slot number
-            slot.itemNumber.text = (i + 1).ToString();
-
-            // insert slot into inventory array
-            inventory[i] = slot;
-
-            // set highlight (active = on)
-            slot.Active = (i == activeSlotIndex);
+            slot.itemNumber.text = (i + 1).ToString();  // set slot number
+            inventory[i] = slot;                        // insert slot into inventory array
+            slot.Active = (i == activeSlotIndex);       // set highlight (active = on)
+            slot.Gun = null;
         }
 
-        // load current player items into inventory slots 
+        // load player items into inventory 
         Gun[] items = GetComponentsInChildren<Gun>(true);
-        // items.Length = 4
-        // indices: [0,1,2,3]
-
-        // for (initialize; test condition; update)
-        // inventory.Length = 6
-        // i: [0,1,2,3,4,5] 
-        for (int i = 0; i < inventory.Length; i++)
+        for (int i = 0; i < items.Length; i++)
         {
-            // Gun setter function
-            if (i < items.Length)
-            {
-                inventory[i].Gun = items[i];    // array[index]
-            }
-            else
-            {
-                inventory[i].Gun = null;
-            }
+            TryPickup(items[i]);
         }
-
-        // equip active slot
-        activeGun = inventory[activeSlotIndex].Gun;
 
         SetUI();
     }
 
-    // returns true if successful
+    // TryPickup: ammo overload
+    //     - returns true if successful
+    public bool TryPickup(AmmoPickup pickup)
+    {
+        AmmoType ammoType = pickup.ammoType;
+
+        // register new AmmoTypes in our dictionary
+        if (!reserveAmmo.ContainsKey(ammoType))
+            reserveAmmo.Add(ammoType, 0);
+
+        // if full, don't pick it up 
+        if (reserveAmmo[ammoType] == ammoType.maxAmmo)
+            return false;
+
+
+        // play sound effect
+
+        // add amount to reserve
+        int newAmmoCount = reserveAmmo[ammoType] + pickup.amount;
+
+        // reserveAmmo=480  amount=50  maxAmmo=500
+        // newAmmoCount = 480+50 = 530
+        // excess=30
+        if (newAmmoCount > ammoType.maxAmmo)// check if past maximum
+        {
+            reserveAmmo[ammoType] = ammoType.maxAmmo;
+            reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString(); //update UI
+
+            if (destroyExcessAmmo)
+            {
+                return true;
+            }
+            else
+            {
+                pickup.amount = newAmmoCount - ammoType.maxAmmo;
+                return false;
+            }
+        }
+
+        reserveAmmo[ammoType] = newAmmoCount; // update dictionary
+        reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString(); //update UI
+
+        return true;
+    }
+
+    // try to pick up a new gun
+    //     - returns true if successful
     public bool TryPickup(Gun item)
     {
-        // if active slot is empty, put item into it 
+        // if active slot is empty, put item into your hand 
         if (EquipSlot(item, inventory[activeSlotIndex]))
+        {
+            SetUI();
             return true;
+        }
 
         // otherwise, go through slots until first empty slot
         for (int i = 0; i < inventory.Length; i++)
@@ -102,12 +143,17 @@ public class PlayerShooting : MonoBehaviour
         return false;
     }
 
-    // returns true if successful
+    // puts new gun into slot if empty
+    //     - returns true if successful
     bool EquipSlot(Gun item, InventorySlot slot)
     {
         if (slot.Gun == null)
         {
             slot.Gun = item;
+
+            // register new AmmoTypes in our dictionary
+            if (!reserveAmmo.ContainsKey(item.gunType.ammoType))
+                reserveAmmo.Add(item.gunType.ammoType, 0);
 
             // reparent item to ourself
             item.transform.parent = animator.transform;
@@ -132,12 +178,12 @@ public class PlayerShooting : MonoBehaviour
         {
             ammoPanel.SetActive(true); //turn on ammo UI
 
-            ammoName.text = activeGun.gunType.ammoType.ammoName;
-            ammoImage.sprite = activeGun.gunType.ammoType.ammoSprite;
+            ammoName.text = activeAmmoType.ammoName;
+            ammoImage.sprite = activeAmmoType.ammoSprite;
 
             currentAmmoText.text = activeGun.currentAmmo.ToString();
             maxAmmoText.text = activeGun.gunType.maxAmmo.ToString();
-            reserveAmmoText.text = reserveAmmo.ToString();
+            reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString();
         }
     }
 
@@ -180,7 +226,6 @@ public class PlayerShooting : MonoBehaviour
         currentAmmoText.text = activeGun.currentAmmo.ToString();
 
         animator.SetTrigger("Fire");
-
         nextShootTime = Time.time + 1f / activeGun.gunType.fireRate;
 
         // fireRate=1
@@ -198,7 +243,7 @@ public class PlayerShooting : MonoBehaviour
     }
     void TryReload()
     {
-        if (isReloading == false && activeGun.currentAmmo < activeGun.gunType.maxAmmo && reserveAmmo > 0)
+        if (isReloading == false && activeGun.currentAmmo < activeGun.gunType.maxAmmo && reserveAmmo[activeAmmoType] > 0)
         {
             // play reload animation
             animator.SetTrigger("Reload");
@@ -212,12 +257,12 @@ public class PlayerShooting : MonoBehaviour
     {
         // subtract from reserve ammo
         int reloadAmount = activeGun.gunType.maxAmmo - activeGun.currentAmmo;
-        if (reloadAmount > reserveAmmo)
+        if (reloadAmount > reserveAmmo[activeAmmoType])
         {
-            reloadAmount = reserveAmmo;
+            reloadAmount = reserveAmmo[activeAmmoType];
         }
-        reserveAmmo = reserveAmmo - reloadAmount;
-        reserveAmmoText.text = reserveAmmo.ToString();
+        reserveAmmo[activeAmmoType] = reserveAmmo[activeAmmoType] - reloadAmount;
+        reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString();
 
         // refill clip
         activeGun.currentAmmo = activeGun.currentAmmo + reloadAmount;
@@ -279,9 +324,6 @@ public class PlayerShooting : MonoBehaviour
         // activate new slot
         inventory[activeSlotIndex].Active = true;
 
-        // get new gun
-        activeGun = inventory[activeSlotIndex].Gun;
-
         // update active gun UI
         SetUI();
     }
@@ -337,7 +379,6 @@ public class PlayerShooting : MonoBehaviour
 
         // activeSlot gun becomes null (empty)
         inventory[activeSlotIndex].Gun = null;
-        activeGun = null;
 
         // update ammo UI
         SetUI();

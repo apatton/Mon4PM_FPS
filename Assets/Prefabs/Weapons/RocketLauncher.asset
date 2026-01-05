@@ -16,7 +16,7 @@ MonoBehaviour:
   isAutomatic: 0
   fireRate: 1
   damage: 40
-  maxAmmo: 5
+  maxAmmo: 6
   reloadTime: 1.5
   gunSprite: {fileID: 21300032, guid: 71a7f8669de848e45ba57bda95f3a58e, type: 3}
   ammoType: {fileID: 11400000, guid: aa4d06a33a74edc419701b7b5fc47ee2, type: 2}

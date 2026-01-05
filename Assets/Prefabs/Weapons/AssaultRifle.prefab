@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gunType: {fileID: 11400000, guid: dfdffbd5e9c8bc04bb51ecabf9aa5753, type: 2}
   currentAmmo: 25
+  reserveAmmo: 25
 --- !u!1001 &2456472565857596320
 PrefabInstance:
   m_ObjectHideFlags: 0
