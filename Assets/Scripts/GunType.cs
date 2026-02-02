@@ -6,7 +6,6 @@ public class GunType : ScriptableObject
     // gun type properties - ScriptableObject
     public string displayName = "New Gun";
 
-
     public bool isAutomatic = false;
     public float fireRate = 10f;
     public int damage = 10;

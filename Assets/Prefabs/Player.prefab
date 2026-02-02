@@ -618,13 +618,15 @@ MonoBehaviour:
   activeSlotIndex: 0
   inventoryPanel: {fileID: 5248097746948381987}
   inventorySlotPrefab: {fileID: 3038923608773110151, guid: 09d1407d7a2ddb74187a81f8bb021d9e, type: 3}
+  emptyPickupPrefab: {fileID: 0}
+  pickupThrowSpeed: 3
   ammoPanel: {fileID: 2363990143290579840}
   currentAmmoText: {fileID: 6758793400596954404}
   maxAmmoText: {fileID: 6018485101298948123}
   reserveAmmoText: {fileID: 4967494471052538239}
   ammoName: {fileID: 8678173138784539109}
   ammoImage: {fileID: 2646319861140023865}
-  reserveAmmo: 50
+  destroyExcessAmmo: 0
 --- !u!1 &2701096904270723571
 GameObject:
   m_ObjectHideFlags: 0
@@ -1148,7 +1150,7 @@ GameObject:
   - component: {fileID: 4622491941933672795}
   - component: {fileID: 3879226476795039887}
   m_Layer: 0
-  m_Name: GunParent
+  m_Name: ItemParent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1608,13 +1610,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6836757022187648633}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: 0, z: 0, w: 0.8660254}
+  m_LocalRotation: {x: -0.60876137, y: 0, z: 0, w: 0.7933534}
   m_LocalPosition: {x: 0.5, y: 1, z: 0.3}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6554272072462295842}
-  m_LocalEulerAnglesHint: {x: -60, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -75, y: 0, z: 0}
 --- !u!33 &6027263136853951184
 MeshFilter:
   m_ObjectHideFlags: 0

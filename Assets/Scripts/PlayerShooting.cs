@@ -18,8 +18,7 @@ public class PlayerShooting : MonoBehaviour
     // inventory
     InventorySlot[] inventory;  // array: fixed size
                                 //List<InventorySlot> list; // list : dynamic size
-
-
+    
     public int inventorySlots = 6;
     public int activeSlotIndex = 0;
     public Transform inventoryPanel;
@@ -102,7 +101,7 @@ public class PlayerShooting : MonoBehaviour
         if (newAmmoCount > ammoType.maxAmmo)// check if past maximum
         {
             reserveAmmo[ammoType] = ammoType.maxAmmo;
-            reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString(); //update UI
+            SetUI(); //update UI
 
             if (destroyExcessAmmo)
             {
@@ -116,7 +115,7 @@ public class PlayerShooting : MonoBehaviour
         }
 
         reserveAmmo[ammoType] = newAmmoCount; // update dictionary
-        reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString(); //update UI
+        SetUI(); //update UI
 
         return true;
     }
@@ -262,12 +261,11 @@ public class PlayerShooting : MonoBehaviour
             reloadAmount = reserveAmmo[activeAmmoType];
         }
         reserveAmmo[activeAmmoType] = reserveAmmo[activeAmmoType] - reloadAmount;
-        reserveAmmoText.text = reserveAmmo[activeAmmoType].ToString();
 
         // refill clip
         activeGun.currentAmmo = activeGun.currentAmmo + reloadAmount;
-        currentAmmoText.text = activeGun.currentAmmo.ToString();
 
+        SetUI(); //update UI
         isReloading = false;
     }
 
