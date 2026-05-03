@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: HockeyStick
   m_EditorClassIdentifier: Assembly-CSharp::MeleeType
   displayName: Hockey Stick
+  uiSprite: {fileID: 1491982506, guid: 7161dacd95f877846aef5e77f65453dc, type: 3}
   animationTrigger: Swing
   damage: 12
-  attackSpeed: 1
-  critChance: 0
+  attackSpeed: 0.9
+  critChance: 5
   critMultiplier: 1.5
   treeDamage: 0
   rockDamage: 0
-  uiSprite: {fileID: 1491982506, guid: 7161dacd95f877846aef5e77f65453dc, type: 3}

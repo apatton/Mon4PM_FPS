@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class InventorySlot : MonoBehaviour
 {
     // variables
@@ -13,24 +14,23 @@ public class InventorySlot : MonoBehaviour
     // properties (C# getters/setters)
     //  (functions that look like variables)
 
-    private Gun gun;    // the variable backing the property
-    public Gun Gun  // property 
+    private Item item;    // the variable backing the property
+    public Item Item  // property 
     {
-        get { return gun; }
+        get { return item; }
         set
         {
-            gun = value;
+            item = value;
 
-            if (gun != null)
+            if (item != null)
             {
-                itemImage.sprite = gun.gunType.gunSprite;
-                gun.gameObject.SetActive(active);
+                itemImage.sprite = item.itemType.uiSprite;
+                item.gameObject.SetActive(active);
             }
             else
             {
                 itemImage.sprite = emptySprite;
             }
-
         }
     }
 
@@ -46,8 +46,8 @@ public class InventorySlot : MonoBehaviour
             highlightImage.enabled = active;
 
             // hide old gun
-            if (Gun != null)
-                Gun.gameObject.SetActive(active);
+            if (Item != null)
+                Item.gameObject.SetActive(active);
         }
     }
 

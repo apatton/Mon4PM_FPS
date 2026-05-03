@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: RocketLauncher
   m_EditorClassIdentifier: 
   displayName: Rocket
+  uiSprite: {fileID: 21300032, guid: 6674e8c43c63e4f4184cbd009379498d, type: 3}
   isAutomatic: 0
   fireRate: 1
   damage: 40
   maxAmmo: 6
   reloadTime: 1.5
-  gunSprite: {fileID: 21300032, guid: 71a7f8669de848e45ba57bda95f3a58e, type: 3}
   ammoType: {fileID: 11400000, guid: aa4d06a33a74edc419701b7b5fc47ee2, type: 2}

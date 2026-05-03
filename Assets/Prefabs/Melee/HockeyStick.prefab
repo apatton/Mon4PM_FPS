@@ -67,7 +67,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876ac3f3a9143f441b02aba3cd6e53db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Melee
-  meleeType: {fileID: 11400000, guid: 6b80259cf72bb1e4f988812ef2781a3e, type: 2}
+  itemType: {fileID: 11400000, guid: 6b80259cf72bb1e4f988812ef2781a3e, type: 2}
+  hitImpactPrefab: {fileID: 7303583016260658504, guid: 62b6c3788abfe644f982e441599a194a, type: 3}
 --- !u!1001 &1985839632008146916
 PrefabInstance:
   m_ObjectHideFlags: 0

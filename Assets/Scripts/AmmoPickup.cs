@@ -12,8 +12,9 @@ public class AmmoPickup : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // check other for a PlayerShooting component
-        var player = other.GetComponentInParent<PlayerShooting>();
+        // check other for a PlayerInventory component
+        var player = other.GetComponentInParent<PlayerInventory>();
+
         if (player != null && player.TryPickup(this))
             Destroy(this.gameObject);// if success, destroy pickup
     }

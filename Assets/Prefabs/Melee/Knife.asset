@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Knife
   m_EditorClassIdentifier: Assembly-CSharp::MeleeType
   displayName: Knife
+  uiSprite: {fileID: 21300000, guid: 38d5dde8fb892364296297a3a5c97a20, type: 3}
   animationTrigger: Stab
   damage: 8
-  attackSpeed: 1.4
+  attackSpeed: 1.2
   critChance: 25
   critMultiplier: 1.5
   treeDamage: 0
   rockDamage: 0
-  uiSprite: {fileID: 21300000, guid: 38d5dde8fb892364296297a3a5c97a20, type: 3}

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -18,7 +17,7 @@ public class PlayerShooting : MonoBehaviour
     // inventory
     InventorySlot[] inventory;  // array: fixed size
                                 //List<InventorySlot> list; // list : dynamic size
-    
+
     public int inventorySlots = 6;
     public int activeSlotIndex = 0;
     public Transform inventoryPanel;
@@ -43,9 +42,15 @@ public class PlayerShooting : MonoBehaviour
     float nextShootTime;
     bool isAttackHeld;
 
-    // properties
-    Gun activeGun { get { return inventory[activeSlotIndex].Gun; } }
-    AmmoType activeAmmoType { get { return activeGun.gunType.ammoType; } }
+    // getter properties
+    Gun activeGun => inventory[activeSlotIndex].Item as Gun; // null if not a Gun
+
+    //                          ternary (conditional) operator "a ? b : c"
+    AmmoType activeAmmoType => activeGun ? activeGun.gunType.ammoType : null;
+
+
+    Melee activeMelee => inventory[activeSlotIndex].Item as Melee; // null if not a Melee
+
 
     void Start()
     {
@@ -62,7 +67,7 @@ public class PlayerShooting : MonoBehaviour
             slot.itemNumber.text = (i + 1).ToString();  // set slot number
             inventory[i] = slot;                        // insert slot into inventory array
             slot.Active = (i == activeSlotIndex);       // set highlight (active = on)
-            slot.Gun = null;
+            slot.Item = null;
         }
 
         // load player items into inventory 
@@ -146,9 +151,9 @@ public class PlayerShooting : MonoBehaviour
     //     - returns true if successful
     bool EquipSlot(Gun item, InventorySlot slot)
     {
-        if (slot.Gun == null)
+        if (slot.Item == null)
         {
-            slot.Gun = item;
+            slot.Item = item;
 
             // register new AmmoTypes in our dictionary
             if (!reserveAmmo.ContainsKey(item.gunType.ammoType))
@@ -192,6 +197,7 @@ public class PlayerShooting : MonoBehaviour
         {
             Fire(); // automatic firing
         }
+
     }
 
     void Fire()
@@ -376,7 +382,7 @@ public class PlayerShooting : MonoBehaviour
         pickup.GetComponent<Rigidbody>().linearVelocity = transform.forward * pickupThrowSpeed;
 
         // activeSlot gun becomes null (empty)
-        inventory[activeSlotIndex].Gun = null;
+        inventory[activeSlotIndex].Item = null;
 
         // update ammo UI
         SetUI();

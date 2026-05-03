@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: BigBat
   m_EditorClassIdentifier: Assembly-CSharp::MeleeType
   displayName: Big Bat
+  uiSprite: {fileID: 21300000, guid: 567e8487bac1c5e40b0a18a4bee391c1, type: 3}
   animationTrigger: Swing
   damage: 15
-  attackSpeed: 0.8
+  attackSpeed: 0.6
   critChance: 10
   critMultiplier: 1.5
   treeDamage: 0
   rockDamage: 0
-  uiSprite: {fileID: 21300000, guid: 567e8487bac1c5e40b0a18a4bee391c1, type: 3}

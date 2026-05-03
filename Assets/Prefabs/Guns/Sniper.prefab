@@ -30,6 +30,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3251138741315235721}
   - {fileID: 7407856196570815363}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -45,9 +46,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2da995047ee5b4eb2b578e65a46f30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gunType: {fileID: 11400000, guid: 9f59c9a60d02dda469c530a150dfe9ce, type: 2}
+  itemType: {fileID: 11400000, guid: 9f59c9a60d02dda469c530a150dfe9ce, type: 2}
+  firingPoint: {fileID: 3251138741315235721}
+  hitImpactPrefab: {fileID: 7303583016260658504, guid: 62b6c3788abfe644f982e441599a194a, type: 3}
+  terrainImpactPrefab: {fileID: 8883016885075276842, guid: 937323d4497ce3a45a9ecde4a78808da, type: 3}
+  firingDistance: 100
+  shootingLayerMask:
+    serializedVersion: 2
+    m_Bits: 65
   currentAmmo: 1
-  reserveAmmo: 3
+--- !u!1 &6343494017551242705
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3251138741315235721}
+  m_Layer: 0
+  m_Name: FiringPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3251138741315235721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6343494017551242705}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.12, z: 1.28}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7268389531689056319}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &5557912184127243368
 PrefabInstance:
   m_ObjectHideFlags: 0

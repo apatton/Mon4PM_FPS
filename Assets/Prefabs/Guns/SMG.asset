@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: SMG
   m_EditorClassIdentifier: 
   displayName: SMG
+  uiSprite: {fileID: 21300000, guid: f820c1a3382336a4e88b9333bd7cd986, type: 3}
   isAutomatic: 1
   fireRate: 10
   damage: 6
   maxAmmo: 30
   reloadTime: 1.5
-  gunSprite: {fileID: 21300042, guid: 71a7f8669de848e45ba57bda95f3a58e, type: 3}
   ammoType: {fileID: 11400000, guid: b05ec4ab535996f4684a5d9a2edd5eae, type: 2}

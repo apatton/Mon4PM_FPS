@@ -1,10 +1,8 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "MeleeType", menuName = "Scriptable Objects/MeleeType")]
-public class MeleeType : ScriptableObject
+public class MeleeType : ItemType
 {
-    // melee type properties - ScriptableObject
-    public string displayName = "New Melee";
     public string animationTrigger = "Swing";
 
     public int damage = 10;
@@ -17,6 +15,4 @@ public class MeleeType : ScriptableObject
 
     public int treeDamage = 0;
     public int rockDamage = 0;
-
-    public Sprite uiSprite;
 }

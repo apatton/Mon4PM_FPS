@@ -3,8 +3,8 @@ using UnityEngine;
 public class ItemPickup : MonoBehaviour
 {
     // which item?
-    private Gun item;
-    public Gun Item  // property 
+    private Item item;
+    public Item Item  // property 
     {
         get { return item; }
         set
@@ -21,14 +21,15 @@ public class ItemPickup : MonoBehaviour
 
     void TurnOn()
     {
-        item = GetComponentInChildren<Gun>();
+        item = GetComponentInChildren<Item>();
         GetComponent<Collider>().enabled = true;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         // check other for a PlayerShooting component
-        var player = other.GetComponentInParent<PlayerShooting>();
+        var player = other.GetComponentInParent<PlayerInventory>();
+
         if (player != null && player.TryPickup(item))
             Destroy(this.gameObject);// if success, destroy pickup
     }

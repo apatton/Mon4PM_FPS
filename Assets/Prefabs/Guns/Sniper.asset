@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Sniper
   m_EditorClassIdentifier: 
   displayName: Sniper
+  uiSprite: {fileID: 21300034, guid: 6674e8c43c63e4f4184cbd009379498d, type: 3}
   isAutomatic: 0
   fireRate: 1
   damage: 40
   maxAmmo: 1
   reloadTime: 1.5
-  gunSprite: {fileID: 21300020, guid: 71a7f8669de848e45ba57bda95f3a58e, type: 3}
   ammoType: {fileID: 11400000, guid: d643f1693ffd03c4caf56a8e783e72a1, type: 2}
