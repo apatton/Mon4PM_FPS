@@ -7,6 +7,9 @@ public class Melee : Item
 
     public GameObject hitImpactPrefab;
 
+    public bool hasHitEnemy { get; set; }
+    //List<Health> enemiesHit;
+
     public override void OnEquip(PlayerInventory i)
     {
         base.OnEquip(i);
@@ -29,27 +32,26 @@ public class Melee : Item
         animator.SetTrigger(meleeType.animationTrigger);
     }
 
-    // deal damage 
-    private void OnTriggerEnter(Collider other)
-    {
-        // look for a health on whatever we hit
-        Health health = other.GetComponentInParent<Health>();
 
-        // if we hit a hitbox, deal damage to it
-        if (health != null)
+    // deal damage to each enemy once per attack
+    void OnTriggerEnter(Collider other) // something entered
+    {
+        if (hasHitEnemy == true) return; // can't hit enemy twice
+
+        Health health = other.GetComponentInParent<Health>();// look for a health on whatever we hit
+        if (health != null) // if we hit a hitbox, deal damage to it
         {
             health.ApplyDamage(meleeType.damage);
 
-            // spawn hit impact
-            if (hitImpactPrefab)
-            {
-                Vector3 contactPoint = other.ClosestPoint(transform.position);
+            hasHitEnemy = true;
 
-                // direction = p1 - p2
-                Vector3 directionVector = contactPoint - other.bounds.center;
+            // spawn hit impact 
+            Vector3 contactPoint = other.ClosestPoint(transform.position);
 
-                Instantiate(hitImpactPrefab, contactPoint, Quaternion.LookRotation(directionVector));
-            }
+            // direction = p1 - p2
+            Vector3 directionVector = contactPoint - other.bounds.center;
+
+            Instantiate(hitImpactPrefab, contactPoint, Quaternion.LookRotation(directionVector));
         }
     }
 }
