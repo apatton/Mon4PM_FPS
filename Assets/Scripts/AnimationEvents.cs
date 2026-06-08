@@ -10,9 +10,9 @@ public class AnimationEvents : MonoBehaviour
 
         print("AnimationEvents::ActivateHitbox -> " + coll.gameObject.name);
 
-        // reset hitEnemy bool
+        // reset targetsHit
         var melee = GetComponentInChildren<Melee>();
-        melee.hasHitEnemy = false;
+        melee.TargetsHit.Clear();
     }
 
     public void DeactivateHitbox()

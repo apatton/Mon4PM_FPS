@@ -18,12 +18,13 @@ public class Gun : Item
     public int currentAmmo = 30;
 
     bool isAttackHeld = false;
-    //bool isReloading = false;
     float nextShootTime;
+    AudioSource firingAudio;
 
     void Start()
     {
         currentAmmo = gunType.maxAmmo;
+        firingAudio = firingPoint.GetComponent<AudioSource>();
     }
 
     public override void OnEquip(PlayerInventory i)
@@ -86,6 +87,10 @@ public class Gun : Item
         inv.currentAmmoText.text = currentAmmo.ToString();
 
         animator.SetTrigger("Fire");
+
+        // play sound
+        firingAudio.PlayOneShot(gunType.fireSound);
+
         nextShootTime = Time.time + 1f / gunType.fireRate;
 
         // fireRate=1

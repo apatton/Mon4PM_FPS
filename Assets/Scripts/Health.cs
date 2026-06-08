@@ -10,9 +10,9 @@ public class Health : MonoBehaviour
 
     public float armorAbsorbRatio = 0.5f;
 
-    float invulnTime = 0.1f;
+    //float invulnTime = 0.1f;
 
-    public void ApplyDamage(int damage, bool triggerInvuln = false)
+    public void ApplyDamage(int damage)//, bool triggerInvuln = false)
     {
         if (armor > 0)  // apply armor
         {

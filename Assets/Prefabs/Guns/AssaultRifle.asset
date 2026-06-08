@@ -20,3 +20,4 @@ MonoBehaviour:
   maxAmmo: 25
   reloadTime: 1.5
   ammoType: {fileID: 11400000, guid: 8d02de0843bc4084a89decef0334390a, type: 2}
+  fireSound: {fileID: 8300000, guid: 3061c7b9b32d894478e4126ccce25ca3, type: 3}

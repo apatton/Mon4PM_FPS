@@ -1,14 +1,17 @@
+
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Melee : Item
 {
     public MeleeType meleeType => itemType as MeleeType;
-
     public GameObject hitImpactPrefab;
 
-    public bool hasHitEnemy { get; set; }
-    //List<Health> enemiesHit;
+    public HashSet<Health> TargetsHit => targetsHit; // public getter property
+    private HashSet<Health> targetsHit = new HashSet<Health>();
+    // dictionary = { [k1,v1], [k2,v2], [k3,v3] }
+    // dictionary[k1] = v1
 
     public override void OnEquip(PlayerInventory i)
     {
@@ -32,18 +35,17 @@ public class Melee : Item
         animator.SetTrigger(meleeType.animationTrigger);
     }
 
-
-    // deal damage to each enemy once per attack
+    // deal damage to each target once per attack
     void OnTriggerEnter(Collider other) // something entered
     {
-        if (hasHitEnemy == true) return; // can't hit enemy twice
+        Health target = other.GetComponentInParent<Health>();// look for a health on whatever we hit
 
-        Health health = other.GetComponentInParent<Health>();// look for a health on whatever we hit
-        if (health != null) // if we hit a hitbox, deal damage to it
+        if (target != null) // if we hit something, deal damage to it
         {
-            health.ApplyDamage(meleeType.damage);
+            if (targetsHit.Contains(target))  return; // can't hit same one twice
 
-            hasHitEnemy = true;
+            targetsHit.Add(target); // mark target as hit
+            target.ApplyDamage(meleeType.damage); // deal damage
 
             // spawn hit impact 
             Vector3 contactPoint = other.ClosestPoint(transform.position);

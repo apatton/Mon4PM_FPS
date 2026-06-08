@@ -11,4 +11,6 @@ public class GunType : ItemType
     public float reloadTime = 1.5f;
 
     public AmmoType ammoType;
+
+    public AudioClip fireSound;
 }
