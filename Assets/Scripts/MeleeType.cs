@@ -9,12 +9,14 @@ public class MeleeType : ItemType
     public float attackSpeed = 1f;
     
     [Range(0,100)]
-    public float critChance = 0;
+    public float critChance = 10;
     public float critMultiplier = 2f;
 
     public int treeDamage = 0;
     public int rockDamage = 0;
 
-    public AudioClip attackSound;
+    public AudioClip swingSound;
+
+    public AudioClip hitSound;
     public AudioClip critSound;
 }

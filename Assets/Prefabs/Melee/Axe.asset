@@ -21,3 +21,6 @@ MonoBehaviour:
   critMultiplier: 1.5
   treeDamage: 0
   rockDamage: 0
+  swingSound: {fileID: 8300000, guid: 0e9bca6dd55d7e541a865752da6415f5, type: 3}
+  hitSound: {fileID: 0}
+  critSound: {fileID: 0}

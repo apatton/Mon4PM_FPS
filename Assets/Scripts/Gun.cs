@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,12 +25,15 @@ public class Gun : Item
     void Start()
     {
         currentAmmo = gunType.maxAmmo;
+        
         firingAudio = firingPoint.GetComponent<AudioSource>();
+        if (firingAudio == null)    // if we don't find audio, create one
+            firingAudio = firingPoint.gameObject.AddComponent<AudioSource>();
     }
 
-    public override void OnEquip(PlayerInventory i)
+    public override void OnPickup(PlayerInventory i)
     {
-        base.OnEquip(i);
+        base.OnPickup(i);
 
         // register new AmmoTypes in our dictionary
         if (!i.reserveAmmo.ContainsKey(ammoType))
@@ -114,10 +118,10 @@ public class Gun : Item
             // play reload animation
             animator.SetTrigger("Reload");
 
-            Invoke("ReloadFinished", gunType.reloadTime);
-
-            //isReloading = true;
+            // we're busy until animation ends
             inv.isBusy = true;
+
+            Invoke("ReloadFinished", gunType.reloadTime);
         }
     }
 
@@ -135,7 +139,7 @@ public class Gun : Item
         currentAmmo = currentAmmo + reloadAmount;
 
         SetUI(); //update UI
-        //isReloading = false;
+
         inv.isBusy = false;
     }
 

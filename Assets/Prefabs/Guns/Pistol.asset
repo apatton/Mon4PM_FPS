@@ -18,5 +18,6 @@ MonoBehaviour:
   fireRate: 4
   damage: 10
   maxAmmo: 12
-  reloadTime: 1.5
+  reloadTime: 2
   ammoType: {fileID: 11400000, guid: b05ec4ab535996f4684a5d9a2edd5eae, type: 2}
+  fireSound: {fileID: 8300000, guid: 2203773368e4340d98c114f55c2dd7fd, type: 3}

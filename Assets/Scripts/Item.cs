@@ -10,10 +10,14 @@ public class Item : MonoBehaviour
     protected Animator animator;
     protected PlayerInventory inv;
 
-    public virtual void OnEquip(PlayerInventory i)
+    public virtual void OnPickup(PlayerInventory i)
     {
         inv = i;
         animator = GetComponentInParent<Animator>();
+    }
+
+    public virtual void OnEquip()
+    {
     }
 
     public virtual void SetUI()

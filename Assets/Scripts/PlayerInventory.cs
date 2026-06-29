@@ -119,7 +119,7 @@ public class PlayerInventory : MonoBehaviour
     public bool TryPickup(Item item)
     {
         // if active slot is empty, put item into your hand 
-        if (EquipSlot(item, inventory[activeSlotIndex]))
+        if (AddItemToSlot(item, inventory[activeSlotIndex]))
         {
             SetUI();
             return true;
@@ -128,7 +128,7 @@ public class PlayerInventory : MonoBehaviour
         // otherwise, go through slots until first empty slot
         for (int i = 0; i < inventory.Length; i++)
         {
-            if (EquipSlot(item, inventory[i]))
+            if (AddItemToSlot(item, inventory[i]))
                 return true;
         }
 
@@ -138,7 +138,7 @@ public class PlayerInventory : MonoBehaviour
 
     // puts new gun into slot if empty
     //     - returns true if successful
-    bool EquipSlot(Item item, InventorySlot slot)
+    bool AddItemToSlot(Item item, InventorySlot slot)
     {
         if (slot.Item == null)
         {
@@ -151,7 +151,7 @@ public class PlayerInventory : MonoBehaviour
             item.transform.localPosition = Vector3.zero;
             item.transform.localRotation = Quaternion.identity;
 
-            item.OnEquip(this);
+            item.OnPickup(this);
 
             return true;
         }
@@ -218,8 +218,7 @@ public class PlayerInventory : MonoBehaviour
 
     void OnNext(InputValue value)       // go to next inventory slot 
     {
-        if (isBusy == true)
-            return;
+        if (isBusy == true) return;
 
         int nextSlotIndex = activeSlotIndex + 1;
 
@@ -233,8 +232,7 @@ public class PlayerInventory : MonoBehaviour
 
     void OnPrevious(InputValue value)   // go to previous inventory slot 
     {
-        if (isBusy == true)
-            return;
+        if (isBusy == true) return;
 
         int prevSlotIndex = activeSlotIndex - 1;
 

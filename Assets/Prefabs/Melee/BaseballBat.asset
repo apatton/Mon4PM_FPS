@@ -16,8 +16,11 @@ MonoBehaviour:
   uiSprite: {fileID: 21300000, guid: ee372ecab203b2a4082ec6e5765a24ed, type: 3}
   animationTrigger: Swing
   damage: 10
-  attackSpeed: 0.8
+  attackSpeed: 0.9
   critChance: 5
   critMultiplier: 2
   treeDamage: 0
   rockDamage: 0
+  swingSound: {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
+  hitSound: {fileID: 0}
+  critSound: {fileID: 0}
