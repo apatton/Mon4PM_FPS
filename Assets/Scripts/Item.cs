@@ -10,12 +10,18 @@ public class Item : MonoBehaviour
     protected Animator animator;
     protected PlayerInventory inv;
 
+    /// <summary>
+    /// Item was just added to Player's inventory
+    /// </summary>
     public virtual void OnPickup(PlayerInventory i)
     {
         inv = i;
         animator = GetComponentInParent<Animator>();
     }
 
+    /// <summary>
+    /// Item just became the active item
+    /// </summary>
     public virtual void OnEquip()
     {
     }

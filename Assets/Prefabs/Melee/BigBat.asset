@@ -22,5 +22,5 @@ MonoBehaviour:
   treeDamage: 0
   rockDamage: 0
   swingSound: {fileID: 8300000, guid: a65d792d6907f744490c9b15bb70edfe, type: 3}
-  hitSound: {fileID: 0}
-  critSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: e968c6ef8536cba4e98d5c8f4fdb9ccf, type: 3}
+  critSound: {fileID: 8300000, guid: a91b6eb6aee93de4fa0b41a96fd36c96, type: 3}

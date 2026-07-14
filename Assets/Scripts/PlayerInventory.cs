@@ -185,7 +185,6 @@ public class PlayerInventory : MonoBehaviour
             activeItem.OnReload(value);
     }
 
-    // go to inventory slot [1-6]
     void OnSlots(InputValue value)
     {
         // only switch if button was pressed down and not reloading
@@ -201,6 +200,7 @@ public class PlayerInventory : MonoBehaviour
         ChangeSlot(newSlotIndex);
     }
 
+    // go to inventory slot [1-6]
     void ChangeSlot(int index)
     {
         // deactivate old slot
@@ -211,6 +211,11 @@ public class PlayerInventory : MonoBehaviour
 
         // activate new slot
         inventory[activeSlotIndex].Active = true;
+
+        if (activeItem != null)
+        {
+            activeItem.OnEquip();
+        }
 
         // update active gun UI
         SetUI();

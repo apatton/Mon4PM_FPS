@@ -18,7 +18,9 @@ public class Melee : Item
     {
         attackAudio = GetComponent<AudioSource>();
         if (attackAudio == null)    // if we don't find audio, create one
+        {
             attackAudio = gameObject.AddComponent<AudioSource>();
+        }
     }
 
     public override void OnEquip()
